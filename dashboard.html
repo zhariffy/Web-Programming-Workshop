@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LibreSchool - Dashboard</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="dashboard.html">
+            <span class="logo" aria-hidden="true">LS</span>
+            <span>
+                LibreSchool
+                <small>PSS SMK Bukit Baru</small>
+            </span>
+        </a>
+
+        <div class="account-tools">
+            <span id="today" class="date"></span>
+
+            <button id="notificationBtn" type="button"
+                class="header-btn" aria-controls="noticeboard">
+                Notifications <span id="notificationCount">0</span>
+            </button>
+
+            <div class="account">
+                <strong id="userName">Demo User</strong>
+                <small id="userRole"></small>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <p class="eyebrow" id="navTitle">MY LIBRARY</p>
+
+            <nav id="navigation"
+                aria-label="Dashboard navigation">
+            </nav>
+
+            <div class="sidebar-info">
+                <strong>Library information</strong>
+
+                <p>
+                    Pusat Sumber Sekolah<br>
+                    SMK Bukit Baru
+                </p>
+
+                <p>
+                    For loan and fine enquiries,
+                    please contact the library counter.
+                </p>
+            </div>
+
+            <a class="signout" href="login.html" id="logoutBtn">
+                Exit preview / Login
+            </a>
+
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="container">
+
+            <!-- Temporary Role Selector -->
+            <div class="demo-bar">
+
+                <div>
+                    <strong>Prototype preview</strong>
+                    <small>
+                        Sample data only · not connected to MySQL
+                        · unfinished modules are disabled
+                    </small>
+                </div>
+
+                <label for="roleSelect">Preview as</label>
+
+                <select id="roleSelect">
+                    <option value="STUDENT">Student</option>
+                    <option value="TEACHER">Teacher</option>
+                    <option value="LIBRARIAN">Librarian</option>
+                    <option value="GPM">Administrator (GPM)</option>
+                </select>
+
+            </div>
+
+            <p id="loadError" role="status">
+                Loading dashboard… If this message remains,
+                check that js/dashboard.js is in the correct folder.
+            </p>
+
+            <!-- Welcome Section -->
+            <section class="header-row">
+                <p id="breadcrumb" class="eyebrow"></p>
+                <h1 id="pageTitle"></h1>
+                <p id="description" class="muted"></p>
+            </section>
+
+            <!-- Alerts -->
+            <div id="alertBanner" class="alert-banner"
+                role="status">
+            </div>
+
+            <!-- Summary Cards -->
+            <section id="summary" class="summary"
+                aria-label="Summary metrics">
+            </section>
+
+            <!-- Quick Actions -->
+            <section aria-labelledby="quickHeading">
+                <h2 id="quickHeading">Quick actions</h2>
+                <div id="quickActions" class="actions-grid"></div>
+            </section>
+
+            <!-- Administrator Chart -->
+            <section id="adminChart" class="card" hidden>
+            </section>
+
+            <!-- Main Information -->
+            <div class="detail-grid">
+
+                <section id="primaryPanel" class="card">
+                </section>
+
+                <section id="noticeboard" class="card" tabindex="-1">
+                </section>
+
+            </div>
+
+            <!-- Additional Information -->
+            <section id="secondaryPanel" class="card">
+            </section>
+
+            <footer>
+                LibreSchool · PSS SMK Bukit Baru
+                <span>Dashboard prototype</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
