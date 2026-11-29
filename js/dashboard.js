@@ -124,7 +124,7 @@ const modules = {
     catalog: {
         label: "Book Catalog",
         href: "catalog.html",
-        ready: false
+        ready: true
     },
 
     borrowing: {
