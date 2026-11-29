@@ -1,0 +1,531 @@
+/* ==============================
+   LIBRESCHOOL CATALOG PAGE
+   Struktur sama dengan borrowing.css:
+   topbar, nav-links, container, header-row, card, table-wrapper
+   ============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f8f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.muted {
+    color: #666;
+}
+
+
+/* ==============================
+   TOP BAR (Sama dengan borrowing.css)
+   ============================== */
+
+.topbar,
+.ls-topbar {
+    background-color: #1b5e20;
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand,
+.ls-topbar-brand {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.nav-links,
+.ls-topbar-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nav-links a,
+.ls-topbar-link {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.nav-links a:hover,
+.nav-links a.active,
+.ls-topbar-link:hover,
+.ls-topbar-link.active {
+    color: #a5d6a7;
+}
+
+.nav-links a.active,
+.ls-topbar-link.active {
+    font-weight: bold;
+}
+
+
+/* ==============================
+   LAYOUT
+   ============================== */
+
+.container,
+.ls-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 5% 50px;
+}
+
+.header-row,
+.ls-page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.header-row h1,
+.ls-page-title {
+    color: #1b5e20;
+    font-size: 30px;
+    margin: 0 0 5px;
+}
+
+.header-row p,
+.ls-page-subtitle {
+    margin: 0;
+    color: #666;
+}
+
+.ls-breadcrumb {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.ls-role-badge {
+    background-color: white;
+    border: 1px solid #dce7dc;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 14px;
+    box-shadow: 0 4px 10px #0001;
+}
+
+.ls-role-value {
+    font-weight: bold;
+    color: #1b5e20;
+}
+
+.card,
+.ls-card {
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #dce7dc;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px #0001;
+    margin-bottom: 25px;
+}
+
+.card h2,
+.ls-section-title {
+    color: #1b5e20;
+    font-size: 22px;
+    margin: 0 0 15px;
+}
+
+.ls-muted-sm {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #666;
+}
+
+
+/* ==============================
+   FILTER FORM
+   ============================== */
+
+.ls-filter-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) minmax(150px, 1fr) minmax(170px, 1fr) auto;
+    gap: 15px;
+    align-items: end;
+}
+
+.ls-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ls-label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+}
+
+.ls-input,
+.ls-select {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #dce7dc;
+    border-radius: 8px;
+    background-color: white;
+    color: #333;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.ls-input:focus,
+.ls-select:focus {
+    outline: 2px solid #2e7d32;
+    outline-offset: 1px;
+    border-color: #2e7d32;
+}
+
+.ls-filter-actions {
+    display: flex;
+    gap: 10px;
+}
+
+
+/* ==============================
+   BUTTONS & LINKS
+   ============================== */
+
+.ls-btn-primary {
+    background-color: #2e7d32;
+    color: white;
+    border: 2px solid #2e7d32;
+    border-radius: 6px;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.ls-btn-primary:hover {
+    background-color: #1b5e20;
+    border-color: #1b5e20;
+}
+
+.ls-btn-secondary {
+    background-color: white;
+    color: #2e7d32;
+    border: 2px solid #2e7d32;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.ls-btn-secondary:hover {
+    background-color: #2e7d32;
+    color: white;
+}
+
+.ls-btn-disabled {
+    width: 100%;
+    padding: 10px 16px;
+    background-color: #eceff1;
+    color: #90a4ae;
+    border: 2px solid #eceff1;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    cursor: not-allowed;
+}
+
+.ls-link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #2e7d32;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ls-link-btn:hover {
+    text-decoration: underline;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #2e7d32;
+    outline-offset: 2px;
+}
+
+
+/* ==============================
+   CATALOG WORKSPACE & CARDS
+   ============================== */
+
+.ls-catalog-grid {
+    display: grid;
+    grid-template-columns: 7fr 4fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.ls-list-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.ls-count-text {
+    font-size: 15px;
+    font-weight: bold;
+    color: #333;
+}
+
+.ls-sort-select {
+    min-width: 190px;
+}
+
+.ls-book-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ls-book-card {
+    background-color: white;
+    border: 1px solid #dce7dc;
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 4px 10px #0001;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.ls-book-card:hover {
+    border-color: #2e7d32;
+}
+
+.ls-book-card.active {
+    border-color: #1b5e20;
+    background-color: #f5f8f5;
+}
+
+.ls-book-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ls-cover-box {
+    width: 48px;
+    height: 64px;
+    border-radius: 6px;
+    background-color: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    color: #1b5e20;
+    font-size: 11px;
+    font-weight: bold;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    flex: none;
+}
+
+.ls-book-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 2px;
+}
+
+.ls-book-meta {
+    font-size: 14px;
+    color: #666;
+}
+
+.ls-book-shelf {
+    font-size: 13px;
+    color: #1b5e20;
+    margin-top: 3px;
+}
+
+.ls-book-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    flex: none;
+}
+
+
+/* ==============================
+   PILLS & TABLE
+   ============================== */
+
+.ls-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.ls-badge-ok {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+}
+
+.ls-badge-warn {
+    background-color: #fff3e0;
+    color: #8a5a14;
+}
+
+.ls-badge-muted {
+    background-color: #eceff1;
+    color: #455a64;
+}
+
+.ls-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #dce7dc;
+}
+
+.ls-detail-title {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #1b5e20;
+}
+
+.ls-detail-author {
+    font-size: 14px;
+    color: #666;
+}
+
+.ls-kv-grid {
+    display: grid;
+    grid-template-columns: 115px 1fr;
+    row-gap: 8px;
+    column-gap: 10px;
+    font-size: 14px;
+    margin: 14px 0;
+}
+
+.ls-kv-k {
+    color: #666;
+}
+
+.ls-kv-v {
+    font-weight: bold;
+    color: #333;
+}
+
+.ls-synopsis {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: #666;
+}
+
+.ls-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.ls-table th {
+    background-color: #f5f8f5;
+    color: #666;
+    font-size: 13px;
+    text-align: left;
+    padding: 10px 12px;
+}
+
+.ls-table td {
+    padding: 10px 12px;
+    border-top: 1px solid #dce7dc;
+}
+
+.ls-helper-note {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: #666;
+}
+
+.ls-alert-note {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background-color: #fff3e0;
+    border: 1px solid #ffe0b2;
+    color: #8a5a14;
+    font-size: 13px;
+}
+
+.ls-footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5% 30px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #666;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+   ============================== */
+
+@media screen and (max-width: 900px) {
+    .ls-catalog-grid,
+    .ls-filter-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .topbar,
+    .ls-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .card,
+    .ls-card {
+        padding: 18px;
+    }
+}

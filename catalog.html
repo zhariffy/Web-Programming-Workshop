@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalog — LibreSchool - PSS SMK Bukit Baru</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/catalog.css" />
+</head>
+<body>
+  <header class="ls-topbar">
+    <a href="dashboard.html" class="ls-topbar-brand">LibreSchool - PSS SMK Bukit Baru</a>
+    <nav class="ls-topbar-nav" aria-label="Primary navigation">
+      <a href="dashboard.html" class="ls-topbar-link">Dashboard</a>
+      <a href="catalog.html" class="ls-topbar-link active" aria-current="page">Catalog</a>
+      <a href="borrowing.html" class="ls-topbar-link">Borrowing</a>
+      <a href="booking.html" class="ls-topbar-link">Booking</a>
+      <a href="reports.html" class="ls-topbar-link">Reports</a>
+      <a href="login.html" class="ls-topbar-link">Login</a>
+    </nav>
+  </header>
+
+  <main class="ls-container">
+    <div class="ls-page-head">
+      <div>
+        <div class="ls-breadcrumb">PSS SMK Bukit Baru / Book Catalog</div>
+        <h1 class="ls-page-title">Book Catalog</h1>
+        <p class="ls-page-subtitle">Search books, check shelf availability, and reserve copies for your reading list.</p>
+      </div>
+      <div class="ls-role-badge">
+        <span class="ls-role-label">Active User:</span>
+        <span id="activeUserLabel" class="ls-role-value">Student User</span>
+      </div>
+    </div>
+
+    <section class="ls-card ls-filter-card" aria-label="Search library resources">
+      <h2 class="ls-section-title">Search Library Resources</h2>
+
+      <form id="catalogFilterForm" class="ls-filter-grid">
+        <div class="ls-field">
+          <label for="catalogSearch" class="ls-label">Title, Author, ISBN or ID</label>
+          <input
+            type="text"
+            id="catalogSearch"
+            class="ls-input"
+            placeholder="e.g. The River Between, B001, Hawking..."
+          />
+        </div>
+
+        <div class="ls-field">
+          <label for="catalogCategory" class="ls-label">Category</label>
+          <select id="catalogCategory" class="ls-select">
+            <option value="all">All Categories</option>
+            <option value="Fiction">Fiction</option>
+            <option value="Science">Science</option>
+            <option value="Reference">Reference</option>
+          </select>
+        </div>
+
+        <div class="ls-field">
+          <label for="catalogAvailability" class="ls-label">Availability</label>
+          <select id="catalogAvailability" class="ls-select">
+            <option value="all">All Resources</option>
+            <option value="available">Available Now</option>
+            <option value="unavailable">On Loan / Reference Only</option>
+          </select>
+        </div>
+
+        <div class="ls-filter-actions">
+          <button type="submit" class="ls-btn-primary">Search</button>
+          <button type="button" id="catalogResetBtn" class="ls-btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="ls-catalog-grid">
+      <section class="ls-catalog-main" aria-label="Catalog results">
+        <div class="ls-list-toolbar">
+          <span id="catalogCountText" class="ls-count-text">Showing titles in PSS SMK Bukit Baru</span>
+          <select id="catalogSort" class="ls-select ls-sort-select" aria-label="Sort catalog">
+            <option value="recommended">Sort: Recommended</option>
+            <option value="title">Sort: Title (A–Z)</option>
+            <option value="available">Sort: Most Available</option>
+          </select>
+        </div>
+
+        <div id="catalogList" class="ls-book-list"></div>
+      </section>
+
+      <aside class="ls-card ls-detail-card" id="catalogDetailCard" aria-label="Book details">
+        <div class="ls-detail-header">
+          <div>
+            <h2 class="ls-section-title">Book Details</h2>
+            <p class="ls-muted-sm">Selected resource information &amp; copy status</p>
+          </div>
+          <button type="button" id="closeDetailBtn" class="ls-link-btn">Close</button>
+        </div>
+
+        <div id="catalogDetailBody"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="ls-footer">
+    <span>LibreSchool · Pusat Sumber Sekolah SMK Bukit Baru</span>
+    <span>Academic Year 2026</span>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

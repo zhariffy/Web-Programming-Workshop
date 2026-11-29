@@ -1,1 +1,168 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports — LibreSchool - PSS SMK Bukit Baru</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/reports.css" />
+</head>
+<body>
+  <header class="ls-topbar">
+    <a href="dashboard.html" class="ls-brand">
+      <span class="ls-brand-box">LS</span>
+      <span class="ls-brand-text">LibreSchool - PSS SMK Bukit Baru</span>
+    </a>
+
+    <nav class="ls-topnav" aria-label="Primary navigation">
+      <a href="dashboard.html" class="ls-nav-item">Dashboard</a>
+      <a href="catalog.html" class="ls-nav-item">Catalog</a>
+      <a href="borrowing.html" class="ls-nav-item">Borrowing</a>
+      <a href="booking.html" class="ls-nav-item">Booking</a>
+      <a href="reports.html" class="ls-nav-item active" aria-current="page">Reports</a>
+      <a href="login.html" class="ls-nav-item">Login</a>
+    </nav>
+  </header>
+
+  <main class="ls-container">
+    <div class="ls-page-head">
+      <div>
+        <div class="ls-breadcrumb">PSS SMK Bukit Baru / Reports &amp; Analytics</div>
+        <h1 class="ls-page-title">Library Reports</h1>
+        <p class="ls-page-subtitle">Track borrowing activity, overdue loans, room bookings, and export reports.</p>
+      </div>
+      <div class="ls-head-actions">
+        <button type="button" id="printReportBtn" class="ls-btn-secondary">Print Report</button>
+      </div>
+    </div>
+
+    <!-- Generate Report Card -->
+    <section class="ls-card ls-generator-card" aria-label="Generate library report">
+      <h2 class="ls-section-title">Generate a Report</h2>
+      <p class="ls-muted-sm">Select a module focus, date range, and export format for PSS SMK Bukit Baru.</p>
+
+      <form id="reportBuilderForm" class="ls-report-form">
+        <div class="ls-field">
+          <label for="reportCategory" class="ls-label">Report Focus</label>
+          <select id="reportCategory" class="ls-select">
+            <option value="All Library Activities">All Library Activities</option>
+            <option value="Borrowing & Returns">Borrowing &amp; Returns</option>
+            <option value="Room & Facility Bookings">Room &amp; Facility Bookings</option>
+            <option value="Overdue & Fines Summary">Overdue &amp; Fines Summary</option>
+          </select>
+        </div>
+
+        <div class="ls-field">
+          <label for="reportStartDate" class="ls-label">From</label>
+          <input type="text" id="reportStartDate" class="ls-input" value="2 Nov 2026" />
+        </div>
+
+        <div class="ls-field">
+          <label for="reportEndDate" class="ls-label">To</label>
+          <input type="text" id="reportEndDate" class="ls-input" value="9 Nov 2026" />
+        </div>
+
+        <div class="ls-field">
+          <label for="reportFormat" class="ls-label">Format</label>
+          <select id="reportFormat" class="ls-select">
+            <option value="PDF">PDF</option>
+            <option value="CSV">CSV</option>
+          </select>
+        </div>
+
+        <button type="submit" class="ls-btn-primary">Generate Report</button>
+      </form>
+    </section>
+
+    <!-- View Tabs -->
+    <div class="ls-tabs" role="tablist" aria-label="Report view tabs">
+      <button type="button" class="ls-tab active" data-view="all">Overview</button>
+      <button type="button" class="ls-tab" data-view="borrowing">Borrowing &amp; Overdue</button>
+      <button type="button" class="ls-tab" data-view="bookings">Room Bookings</button>
+    </div>
+
+    <!-- Summary KPI Cards -->
+    <section class="ls-kpi-row" aria-label="Summary statistics">
+      <div class="ls-card ls-kpi-card">
+        <div class="ls-kpi-label">Books Issued</div>
+        <div class="ls-kpi-value" id="statIssued">140</div>
+        <div class="ls-kpi-sub" id="statIssuedPeriod">2 Nov 2026 – 9 Nov 2026</div>
+      </div>
+
+      <div class="ls-card ls-kpi-card">
+        <div class="ls-kpi-label">Overdue Loans</div>
+        <div class="ls-kpi-value ls-text-warn" id="statOverdue">1</div>
+        <div class="ls-kpi-sub">The River Between · Due 6 Nov 2026</div>
+      </div>
+
+      <div class="ls-card ls-kpi-card">
+        <div class="ls-kpi-label">Active Room Bookings</div>
+        <div class="ls-kpi-value" id="statBookings">1</div>
+        <div class="ls-kpi-sub">Discussion Room 1 · Group Study</div>
+      </div>
+
+      <div class="ls-card ls-kpi-card">
+        <div class="ls-kpi-label">Pending Fines</div>
+        <div class="ls-kpi-value" id="statFines">RM 1.50</div>
+        <div class="ls-kpi-sub">Counter settlement at PSS</div>
+      </div>
+    </section>
+
+    <!-- Breakdown Grid -->
+    <section class="ls-two-col" aria-label="Activity breakdown">
+      <div class="ls-card ls-panel">
+        <h2 class="ls-section-title">Daily Borrowing Activity</h2>
+        <p class="ls-muted-sm">Loans processed across the selected reporting window</p>
+        <div id="dailyBars" class="ls-bar-grid"></div>
+      </div>
+
+      <div class="ls-card ls-panel">
+        <h2 class="ls-section-title">Most Borrowed Titles</h2>
+        <p class="ls-muted-sm">Synced with catalog &amp; borrowing records</p>
+        <table class="ls-table">
+          <thead>
+            <tr>
+              <th>Book Title</th>
+              <th>Category</th>
+              <th>Available</th>
+            </tr>
+          </thead>
+          <tbody id="topBooksTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Generated Reports Log -->
+    <section class="ls-card ls-panel ls-mt-20" aria-label="Generated reports history">
+      <div class="ls-panel-head">
+        <div>
+          <h2 class="ls-section-title">Generated Reports</h2>
+          <p class="ls-muted-sm">Download generated CSV or summary report files</p>
+        </div>
+      </div>
+
+      <table class="ls-table">
+        <thead>
+          <tr>
+            <th>Report</th>
+            <th>Period</th>
+            <th>Generated By</th>
+            <th>Format</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="reportsTbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="ls-footer">
+    <span>LibreSchool · Pusat Sumber Sekolah SMK Bukit Baru</span>
+    <span>Academic Year 2026</span>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>
