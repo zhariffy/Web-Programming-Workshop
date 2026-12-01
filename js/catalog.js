@@ -411,3 +411,227 @@
     renderBookDetail();
   });
 })();
+
+// wire php
+
+// document.addEventListener("DOMContentLoaded", () => {
+//   const booksContainer = document.getElementById("booksContainer");
+//   const searchInput = document.getElementById("searchInput");
+//   const categoryFilter = document.getElementById("categoryFilter");
+//   const searchBtn = document.getElementById("searchBtn");
+//   const catalogMessage = document.getElementById("catalogMessage");
+
+//   function setMessage(text) {
+//     if (catalogMessage) {
+//       catalogMessage.textContent = text;
+//     }
+//   }
+
+//   function escapeHtml(val) {
+//     return String(val ?? "")
+//       .replace(/&/g, "&amp;")
+//       .replace(/</g, "&lt;")
+//       .replace(/>/g, "&gt;")
+//       .replace(/"/g, "&quot;");
+//   }
+
+//   function populateCategories(books) {
+//     if (!categoryFilter) return;
+//     const current = categoryFilter.value || "all";
+//     const categories = [...new Set(books.map((b) => b.Category).filter(Boolean))];
+
+//     categoryFilter.innerHTML =
+//       `<option value="all">All Categories</option>` +
+//       categories
+//         .map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`)
+//         .join("");
+
+//     categoryFilter.value = categories.includes(current) ? current : "all";
+//   }
+
+//   function renderBooks(books) {
+//     if (!booksContainer) return;
+
+//     if (!books.length) {
+//       booksContainer.innerHTML = "<p>No books found.</p>";
+//       return;
+//     }
+
+//     booksContainer.innerHTML = books
+//       .map(
+//         (book) => `
+//         <div class="book-card" data-id="${escapeHtml(book.book_id)}">
+//           <h3>${escapeHtml(book.Tittle)}</h3>
+//           <p><strong>Author:</strong> ${escapeHtml(book.Author)}</p>
+//           <p><strong>ISBN:</strong> ${escapeHtml(book.ISBN || "-")}</p>
+//           <p><strong>Category:</strong> ${escapeHtml(book.Category)}</p>
+//           <p><strong>Rack:</strong> ${escapeHtml(book.Rack_location)}</p>
+//           <p><strong>Available:</strong> ${escapeHtml(book.Available_quantity)} / ${escapeHtml(book.Total_quantity)}</p>
+//           <p><strong>Status:</strong> ${escapeHtml(book.Record_status)}</p>
+//         </div>
+//       `
+//       )
+//       .join("");
+//   }
+
+//   async function fetchBooks() {
+//     setMessage("Loading books...");
+//     const params = new URLSearchParams();
+//     const searchVal = searchInput ? searchInput.value.trim() : "";
+//     const categoryVal = categoryFilter ? categoryFilter.value : "all";
+
+//     if (searchVal !== "") params.set("search", searchVal);
+//     if (categoryVal && categoryVal !== "all") params.set("category", categoryVal);
+
+//     const queryString = params.toString();
+//     const url = queryString ? `api/books.php?${queryString}` : "api/books.php";
+
+//     try {
+//       const res = await fetch(url);
+//       const data = await res.json();
+
+//       if (!res.ok || !data.success) {
+//         setMessage(data.message || "Failed to load books.");
+//         return;
+//       }
+
+//       const books = data.books || [];
+//       if (!categoryVal || categoryVal === "all") {
+//         populateCategories(books);
+//       }
+//       renderBooks(books);
+//       setMessage(`${books.length} book(s) found.`);
+//     } catch (err) {
+//       console.error("Error loading books:", err);
+//       setMessage("Error connecting to books API.");
+//     }
+//   }
+
+//   if (searchBtn) {
+//     searchBtn.addEventListener("click", fetchBooks);
+//   }
+//   if (searchInput) {
+//     searchInput.addEventListener("keydown", (e) => {
+//       if (e.key === "Enter") {
+//         e.preventDefault();
+//         fetchBooks();
+//       }
+//     });
+//   }
+//   if (categoryFilter) {
+//     categoryFilter.addEventListener("change", fetchBooks);
+//   }
+
+//   fetchBooks();
+// });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const booksContainer = document.getElementById("booksContainer");
+  const searchInput = document.getElementById("searchInput");
+  const categoryFilter = document.getElementById("categoryFilter");
+  const searchBtn = document.getElementById("searchBtn");
+  const catalogMessage = document.getElementById("catalogMessage");
+
+  function setMessage(text) {
+    if (catalogMessage) {
+      catalogMessage.textContent = text;
+    }
+  }
+
+  function escapeHtml(val) {
+    return String(val ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function populateCategories(books) {
+    if (!categoryFilter) return;
+    const current = categoryFilter.value || "all";
+    const categories = [...new Set(books.map((b) => b.Category).filter(Boolean))];
+
+    categoryFilter.innerHTML =
+      `<option value="all">All Categories</option>` +
+      categories
+        .map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`)
+        .join("");
+
+    categoryFilter.value = categories.includes(current) ? current : "all";
+  }
+
+  function renderBooks(books) {
+    if (!booksContainer) return;
+
+    if (!books.length) {
+      booksContainer.innerHTML = "<p>No books found.</p>";
+      return;
+    }
+
+    booksContainer.innerHTML = books
+      .map(
+        (book) => `
+        <div class="book-card" data-id="${escapeHtml(book.book_id)}">
+          <h3>${escapeHtml(book.Tittle)}</h3>
+          <p><strong>Author:</strong> ${escapeHtml(book.Author)}</p>
+          <p><strong>ISBN:</strong> ${escapeHtml(book.ISBN || "-")}</p>
+          <p><strong>Category:</strong> ${escapeHtml(book.Category)}</p>
+          <p><strong>Rack:</strong> ${escapeHtml(book.Rack_location)}</p>
+          <p><strong>Available:</strong> ${escapeHtml(book.Available_quantity)} / ${escapeHtml(book.Total_quantity)}</p>
+          <p><strong>Status:</strong> ${escapeHtml(book.Record_status)}</p>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  async function fetchBooks() {
+    setMessage("Loading books...");
+    const params = new URLSearchParams();
+    const searchVal = searchInput ? searchInput.value.trim() : "";
+    const categoryVal = categoryFilter ? categoryFilter.value : "all";
+
+    if (searchVal !== "") params.set("search", searchVal);
+    if (categoryVal && categoryVal !== "all") params.set("category", categoryVal);
+
+    const queryString = params.toString();
+    const url = queryString ? `api/book.php?${queryString}` : "api/book.php";
+
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        setMessage(data.message || "Failed to load books.");
+        return;
+      }
+
+      const books = data.books || [];
+      if (!categoryVal || categoryVal === "all") {
+        populateCategories(books);
+      }
+      renderBooks(books);
+      setMessage(`${books.length} book(s) found.`);
+    } catch (err) {
+      console.error("Error loading books:", err);
+      setMessage("Error connecting to book API.");
+    }
+  }
+
+  if (searchBtn) {
+    searchBtn.addEventListener("click", fetchBooks);
+  }
+  if (searchInput) {
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        fetchBooks();
+      }
+    });
+  }
+  if (categoryFilter) {
+    categoryFilter.addEventListener("change", fetchBooks);
+  }
+
+  fetchBooks();
+});
