@@ -1,75 +1,164 @@
-
-
-
-// new code
-
 <?php
+
 header("Content-Type: application/json; charset=utf-8");
 
+// Only allow POST requests
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     http_response_code(405);
-    echo json_encode(["success" => false, "message" => "Method not allowed. Use POST."]);
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Method not allowed. Use POST."
+    ]);
+
     exit;
 }
 
-require_once __DIR__ . "/../config/database.php";
+try {
 
-// Support both JSON body and form POST data
-$rawInput = file_get_contents("php://input");
-$data = json_decode($rawInput, true);
-if (!is_array($data)) {
-    $data = $_POST;
-}
+    // Database connection
+    require_once __DIR__ . "/../config/database.php";
 
-$name = trim($data["name"] ?? $data["Name"] ?? "");
-$password = $data["password"] ?? "";
-$contact = trim($data["contact"] ?? $data["Contact"] ?? "");
-$userType = trim($data["user_type"] ?? $data["User_type"] ?? "Student");
-$role = trim($data["role"] ?? $data["Role"] ?? "Librarian");
+    // Receive JSON or form data
+    $rawInput = file_get_contents("php://input");
+    $data = json_decode($rawInput, true);
 
-if ($name === "" || $password === "") {
-    http_response_code(400);
-    echo json_encode(["success" => false, "message" => "Name and password are required."]);
-    exit;
-}
+    if (!is_array($data)) {
+        $data = $_POST;
+    }
 
-// Check if a user with the same Name already exists
-$checkStmt = $conn->prepare("SELECT `user_id` FROM `user` WHERE `Name` = ? LIMIT 1");
-$checkStmt->bind_param("s", $name);
-$checkStmt->execute();
-$checkStmt->store_result();
+    // Get user input
+    $name = trim($data["name"] ?? "");
+    $password = $data["password"] ?? "";
+    $contact = trim($data["contact"] ?? "");
+    $userType = trim($data["user_type"] ?? "");
 
-if ($checkStmt->num_rows > 0) {
+    // Assign role automatically
+    $role = "General User";
+
+    // Validate name
+    if ($name === "" || strlen($name) > 100) {
+        http_response_code(400);
+
+        echo json_encode([
+            "success" => false,
+            "message" => "Please enter a valid full name."
+        ]);
+
+        exit;
+    }
+
+    // Only Student and Teacher can register
+    if (!in_array($userType, ["Student", "Teacher"], true)) {
+        http_response_code(400);
+
+        echo json_encode([
+            "success" => false,
+            "message" => "Invalid user type."
+        ]);
+
+        exit;
+    }
+
+    // Validate password
+    if (!is_string($password) || strlen($password) < 8) {
+        http_response_code(400);
+
+        echo json_encode([
+            "success" => false,
+            "message" => "Password must have at least 8 characters."
+        ]);
+
+        exit;
+    }
+
+    // Validate contact
+    if (strlen($contact) > 100) {
+        http_response_code(400);
+
+        echo json_encode([
+            "success" => false,
+            "message" => "Contact is too long."
+        ]);
+
+        exit;
+    }
+
+    // Check duplicate name
+    $checkStmt = $conn->prepare(
+        "SELECT `User_id` FROM `user`
+         WHERE `Name` = ? LIMIT 1"
+    );
+
+    $checkStmt->bind_param("s", $name);
+    $checkStmt->execute();
+    $checkStmt->store_result();
+
+    if ($checkStmt->num_rows > 0) {
+
+        $checkStmt->close();
+
+        http_response_code(409);
+
+        echo json_encode([
+            "success" => false,
+            "message" => "A user with that name already exists."
+        ]);
+
+        exit;
+    }
+
     $checkStmt->close();
-    http_response_code(409);
-    echo json_encode(["success" => false, "message" => "A user with that name already exists."]);
-    exit;
-}
-$checkStmt->close();
 
-$hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-$contactOrNull = ($contact === "") ? null : $contact;
+    // Hash password
+    $hashedPassword = password_hash(
+        $password,
+        PASSWORD_DEFAULT
+    );
 
-$insertStmt = $conn->prepare(
-    "INSERT INTO `user` (`Name`, `User_type`, `Role`, `Credentials_hash`, `Contact`, `Account_Status`)
-     VALUES (?, ?, ?, ?, ?, 'Active')"
-);
-$insertStmt->bind_param("sssss", $name, $userType, $role, $hashedPassword, $contactOrNull);
+    // Contact is optional
+    $contactOrNull = ($contact === "") ? null : $contact;
 
-if ($insertStmt->execute()) {
+    // Insert new user
+    $insertStmt = $conn->prepare(
+        "INSERT INTO `user`
+        (`Name`, `User_type`, `Role`,
+         `Credentials_hash`, `Contact`, `Account_Status`)
+        VALUES (?, ?, ?, ?, ?, 'Active')"
+    );
+
+    $insertStmt->bind_param(
+        "sssss",
+        $name,
+        $userType,
+        $role,
+        $hashedPassword,
+        $contactOrNull
+    );
+
+    $insertStmt->execute();
+
+    // Registration successful
     http_response_code(201);
+
     echo json_encode([
         "success" => true,
         "message" => "User registered successfully.",
-        "user_id" => $insertStmt->insert_id
+        "user_id" => $insertStmt->insert_id,
+        "role" => $role
     ]);
-} else {
+
+    $insertStmt->close();
+    $conn->close();
+
+} catch (Throwable $error) {
+
+    error_log($error->getMessage());
+
     http_response_code(500);
+
     echo json_encode([
         "success" => false,
-        "message" => "Failed to register user: " . $insertStmt->error
+        "message" => "An error occurred during registration."
     ]);
 }
-
-$insertStmt->close();
-$conn->close();

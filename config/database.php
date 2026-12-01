@@ -2,7 +2,7 @@
 $host = "localhost";
 $username = "root";
 $password = ""; // Default XAMPP MySQL password is empty
-$dbname = "libreschool: library digital learning system";
+$dbname = "libreschool";
 
 $conn = new mysqli($host, $username, $password, $dbname);
 
