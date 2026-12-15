@@ -30,7 +30,7 @@
             </button>
 
             <div class="account">
-                <strong id="userName">Demo User</strong>
+                <strong id="userName"></strong>
                 <small id="userRole"></small>
             </div>
         </div>
@@ -61,40 +61,15 @@
                 </p>
             </div>
 
-            <a class="signout" href="login.html" id="logoutBtn">
-                Exit preview / Login
-            </a>
+            <a class="signout" href="logout.php">Log out</a>
 
         </aside>
 
         <!-- Main Dashboard -->
         <main class="container">
 
-            <!-- Temporary Role Selector -->
-            <div class="demo-bar">
-
-                <div>
-                    <strong>Prototype preview</strong>
-                    <small>
-                        Sample data only · not connected to MySQL
-                        · Book Catalog enabled
-                    </small>
-                </div>
-
-                <label for="roleSelect">Preview as</label>
-
-                <select id="roleSelect">
-                    <option value="STUDENT">Student</option>
-                    <option value="TEACHER">Teacher</option>
-                    <option value="LIBRARIAN">Librarian</option>
-                    <option value="GPM">Administrator (GPM)</option>
-                </select>
-
-            </div>
-
             <p id="loadError" role="status">
-                Loading dashboard… If this message remains,
-                check that js/dashboard.js is in the correct folder.
+                Loading dashboard…
             </p>
 
             <!-- Welcome Section -->
@@ -141,7 +116,6 @@
 
             <footer>
                 LibreSchool · PSS SMK Bukit Baru
-                <span>Dashboard prototype</span>
             </footer>
 
         </main>
