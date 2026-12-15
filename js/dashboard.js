@@ -1,119 +1,32 @@
 // ========================================
 // LIBRESCHOOL DASHBOARD
-// Frontend prototype using sample data
+// Data comes from MySQL through api/dashboard.php
 // ========================================
 
 const $ = id => document.getElementById(id);
 
-const DEMO_DATE = "2026-11-09";
-
 // ========================================
-// 1. USER DATA
+// 1. DATA (filled by load())
 // ========================================
 
-const users = {
+let me = null;          // { name, role, label } from the logged-in session
+let TODAY = "";         // server date, YYYY-MM-DD
+let loans = [];
+let bookings = [];
+let fines = [];
+let daily = [];         // [{ date, count }] admin only
 
-    STUDENT: {
-        name: "Student User",
-        label: "Student",
-        id: "S001"
-    },
-
-    TEACHER: {
-        name: "Teacher User",
-        label: "Teacher",
-        id: "T001"
-    },
-
-    LIBRARIAN: {
-        name: "Librarian User",
-        label: "Librarian",
-        id: "L001"
-    },
-
-    GPM: {
-        name: "Administrator User",
-        label: "Administrator (GPM)",
-        id: "A001"
-    }
-};
+// Escape text from the database before using it in innerHTML
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+}[c]));
 
 // ========================================
-// 2. SAMPLE BORROWING DATA
-// ========================================
-
-const loans = [
-    {
-        user: "S001",
-        title: "The River Between",
-        due: "2026-11-06",
-        state: "Active"
-    },
-    {
-        user: "S001",
-        title: "A Brief History of Time",
-        due: "2026-11-13",
-        state: "Active"
-    },
-    {
-        user: "S001",
-        title: "The Little Prince",
-        due: "2026-11-20",
-        state: "Active"
-    },
-    {
-        user: "T001",
-        title: "Wonder",
-        due: "2026-11-09",
-        state: "Active"
-    },
-    {
-        user: "T001",
-        title: "Matilda",
-        due: "2026-11-02",
-        state: "Returned"
-    }
-];
-
-// ========================================
-// 3. SAMPLE BOOKING DATA
-// ========================================
-
-const bookings = [
-    {
-        user: "S001",
-        room: "Discussion Room 1",
-        date: DEMO_DATE,
-        slot: "09:00 - 10:00",
-        status: "Active"
-    },
-    {
-        user: "T001",
-        room: "Discussion Room 1",
-        date: DEMO_DATE,
-        slot: "11:00 - 12:00",
-        status: "Active"
-    }
-];
-
-// ========================================
-// 4. SAMPLE FINE DATA
-// ========================================
-
-const fines = [
-    {
-        user: "S001",
-        amount: 1.50,
-        status: "Unpaid"
-    }
-];
-
-// Sample borrowing statistics
-
-const daily = [2, 4, 3, 5, 6, 0, 3];
-
-// ========================================
-// 5. MODULE SETTINGS
+// 2. MODULE SETTINGS
 // ========================================
 
 // ready: true  = module available
@@ -178,41 +91,7 @@ const modules = {
 };
 
 // ========================================
-// 6. ROLE MANAGEMENT
-// ========================================
-
-const ROLE_KEY = "libreschool.dashboard.previewRole";
-
-function savedRole() {
-
-    try {
-
-        const role = sessionStorage.getItem(ROLE_KEY);
-
-        return Object.prototype.hasOwnProperty.call(users, role)
-            ? role
-            : "STUDENT";
-
-    } catch (error) {
-
-        return "STUDENT";
-    }
-}
-
-function saveRole(role) {
-
-    try {
-
-        sessionStorage.setItem(ROLE_KEY, role);
-
-    } catch (error) {
-
-        // Storage unavailable
-    }
-}
-
-// ========================================
-// 7. ROLE-BASED SIDEBAR
+// 3. ROLE-BASED SIDEBAR
 // ========================================
 
 const roleMenus = {
@@ -249,7 +128,7 @@ const roleMenus = {
 };
 
 // ========================================
-// 8. HELPER FUNCTIONS
+// 4. HELPER FUNCTIONS
 // ========================================
 
 function dateText(date) {
@@ -262,6 +141,15 @@ function dateText(date) {
         });
 }
 
+function shortDate(date) {
+
+    return new Date(date + "T00:00:00")
+        .toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "short"
+        });
+}
+
 function loanStatus(loan) {
 
     if (loan.state === "Returned") {
@@ -271,7 +159,7 @@ function loanStatus(loan) {
 
     const days = Math.round(
         (Date.parse(loan.due) -
-        Date.parse(DEMO_DATE)) / 86400000
+        Date.parse(TODAY)) / 86400000
     );
 
     if (days < 0) {
@@ -301,10 +189,10 @@ function loanStatus(loan) {
 const status = (label, kind = "") =>
     `<span class="status ${kind}">${label}</span>`;
 
-const money = n => "RM " + n.toFixed(2);
+const money = n => "RM " + Number(n).toFixed(2);
 
 // ========================================
-// 9. MODULE NAVIGATION
+// 5. MODULE NAVIGATION
 // ========================================
 
 function moduleLink(
@@ -367,7 +255,7 @@ function moduleLink(
 }
 
 // ========================================
-// 10. SUMMARY CARD
+// 6. SUMMARY CARD
 // ========================================
 
 function metric(label, value, note) {
@@ -390,7 +278,7 @@ function metric(label, value, note) {
 }
 
 // ========================================
-// 11. QUICK ACTION CARD
+// 7. QUICK ACTION CARD
 // ========================================
 
 function action(
@@ -415,7 +303,7 @@ function action(
 }
 
 // ========================================
-// 12. SECTION HEADING
+// 8. SECTION HEADING
 // ========================================
 
 function heading(
@@ -445,7 +333,7 @@ function heading(
 }
 
 // ========================================
-// 13. GENERATE TABLE
+// 9. GENERATE TABLE
 // ========================================
 
 function table(columns, rows) {
@@ -495,7 +383,7 @@ function table(columns, rows) {
 }
 
 // ========================================
-// 14. ALERT BANNER
+// 10. ALERT BANNER
 // ========================================
 
 function banner(
@@ -527,7 +415,7 @@ function banner(
 }
 
 // ========================================
-// 15. NOTIFICATIONS
+// 11. NOTIFICATIONS
 // ========================================
 
 function notices(items) {
@@ -563,15 +451,13 @@ function notices(items) {
 }
 
 // ========================================
-// 16. STUDENT / TEACHER DASHBOARD
+// 12. STUDENT / TEACHER DASHBOARD
+// The server already returns only this user's records.
 // ========================================
 
 function renderGeneral(role) {
 
-    const user = users[role];
-
     const active = loans.filter(x =>
-        x.user === user.id &&
         x.state === "Active"
     );
 
@@ -580,15 +466,11 @@ function renderGeneral(role) {
     );
 
     const upcoming = bookings.filter(x =>
-        x.user === user.id &&
         x.status === "Active" &&
-        x.date >= DEMO_DATE
+        x.date >= TODAY
     );
 
-    const balance = fines.filter(x =>
-        x.user === user.id &&
-        x.status === "Unpaid"
-    ).reduce(
+    const balance = fines.reduce(
         (total, x) => total + x.amount,
         0
     );
@@ -596,7 +478,7 @@ function renderGeneral(role) {
     // Welcome message
 
     $("pageTitle").textContent =
-        "Welcome back, " + user.name;
+        "Welcome back, " + me.name;
 
     $("description").textContent =
         "Your school library, borrowing records and study spaces in one place.";
@@ -774,14 +656,14 @@ function renderGeneral(role) {
             </p>
 
             <p class="muted">
-                Sample balance only.
                 Payments are recorded at the library counter.
             </p>
         `;
 }
 
 // ========================================
-// 17. LIBRARIAN / ADMIN DASHBOARD
+// 13. LIBRARIAN / ADMIN DASHBOARD
+// The server returns system-wide records for these roles.
 // ========================================
 
 function renderOperations(role) {
@@ -796,12 +678,10 @@ function renderOperations(role) {
         loanStatus(x)[1] === "overdue"
     );
 
-    const pending = fines.filter(x =>
-        x.status === "Unpaid"
-    );
+    const pending = fines;
 
     const todayBookings = bookings.filter(x =>
-        x.date === DEMO_DATE &&
+        x.date === TODAY &&
         x.status === "Active"
     );
 
@@ -839,7 +719,7 @@ function renderOperations(role) {
         metric(
             "Active book loans",
             active.length,
-            "All sample active loans"
+            "All active loans"
         ),
 
         metric(
@@ -863,12 +743,12 @@ function renderOperations(role) {
             admin
                 ? todayBookings.length
                 : active.filter(x =>
-                    x.due === DEMO_DATE
+                    x.due === TODAY
                 ).length,
 
             admin
                 ? "Active reservations"
-                : "Loans due on demo date"
+                : "Loans due today"
         )
 
     ].join("");
@@ -937,7 +817,7 @@ function renderOperations(role) {
 
         heading(
             "Active borrowing records",
-            "Sample records for authorized operations",
+            "Records for authorized operations",
             moduleLink(
                 role,
                 "circulation",
@@ -1051,11 +931,16 @@ function renderOperations(role) {
 
     if (admin) {
 
+        const max = Math.max(
+            ...daily.map(d => d.count),
+            1
+        );
+
         $("adminChart").innerHTML =
 
             heading(
                 "Borrowing activity",
-                "Illustrative issues over seven days",
+                "Books issued in the last 7 days",
                 moduleLink(
                     role,
                     "reports",
@@ -1067,19 +952,19 @@ function renderOperations(role) {
 
             `
                 <div class="chart"
-                    aria-label="Sample daily issues: ${daily.join(", ")}">
+                    aria-label="Daily issues: ${daily.map(d => d.count).join(", ")}">
 
-                    ${daily.map((n, i) => `
+                    ${daily.map(d => `
 
                         <div class="bar-col">
 
-                            <strong>${n}</strong>
+                            <strong>${d.count}</strong>
 
                             <div class="bar"
-                                style="height:${n / 6 * 76}%">
+                                style="height:${d.count / max * 76}%">
                             </div>
 
-                            <span>${i + 3} Nov</span>
+                            <span>${shortDate(d.date)}</span>
 
                         </div>
 
@@ -1091,12 +976,12 @@ function renderOperations(role) {
 }
 
 // ========================================
-// 18. MAIN RENDER FUNCTION
+// 14. MAIN RENDER FUNCTION
 // ========================================
 
 function render() {
 
-    const role = $("roleSelect").value;
+    const role = me.role;
 
     const general =
 
@@ -1106,11 +991,9 @@ function render() {
 
     // User information
 
-    $("userName").textContent =
-        users[role].name;
+    $("userName").textContent = me.name;
 
-    $("userRole").textContent =
-        users[role].label;
+    $("userRole").textContent = me.label;
 
     // Sidebar heading
 
@@ -1125,7 +1008,7 @@ function render() {
             : "LIBRARY OPERATIONS";
 
     $("breadcrumb").textContent =
-        users[role].label + " / Dashboard";
+        me.label + " / Dashboard";
 
     // Generate sidebar
 
@@ -1174,56 +1057,83 @@ function render() {
 }
 
 // ========================================
-// 19. EVENT LISTENERS
+// 15. LOAD DATA FROM THE DATABASE
 // ========================================
 
-// Display sample date
+async function load() {
 
-$("today").textContent =
-    "Demo date: " + dateText(DEMO_DATE);
+    try {
 
-// Restore selected role
+        const res = await fetch(
+            "api/dashboard.php",
+            { credentials: "same-origin" }
+        );
 
-$("roleSelect").value = savedRole();
+        // Not logged in
+        if (res.status === 401) {
 
-// Change dashboard role
+            location.href = "login.html";
 
-$("roleSelect").addEventListener(
-    "change",
-    () => {
+            return;
+        }
 
-        saveRole($("roleSelect").value);
+        if (!res.ok) {
+
+            throw new Error("HTTP " + res.status);
+        }
+
+        const d = await res.json();
+
+        me = d.user;
+
+        TODAY = d.today;
+
+        loans = d.loans.map(x => ({
+            ...x,
+            user: esc(x.user),
+            title: esc(x.title)
+        }));
+
+        bookings = d.bookings.map(x => ({
+            ...x,
+            user: esc(x.user),
+            room: esc(x.room)
+        }));
+
+        fines = d.fines.map(x => ({
+            ...x,
+            user: esc(x.user),
+            amount: Number(x.amount)
+        }));
+
+        daily = d.daily || [];
+
+        $("today").textContent = dateText(TODAY);
 
         render();
-    }
-);
 
-// Restore role when returning to dashboard
+        $("loadError").hidden = true;
+
+    } catch (error) {
+
+        $("loadError").hidden = false;
+
+        $("loadError").textContent =
+            "Could not load dashboard data. Please refresh the page or log in again.";
+    }
+}
+
+// ========================================
+// 16. EVENT LISTENERS
+// ========================================
+
+// Reload data when returning with the back button
 
 window.addEventListener(
     "pageshow",
-    () => {
+    event => {
 
-        $("roleSelect").value = savedRole();
-
-        render();
-    }
-);
-
-// Exit dashboard preview
-
-$("logoutBtn").addEventListener(
-    "click",
-    () => {
-
-        try {
-
-            sessionStorage.removeItem(ROLE_KEY);
-
-        } catch (error) {
-
-            // Storage unavailable
-        }
+        if (event.persisted) load();
     }
 );
 
@@ -1253,13 +1163,11 @@ document.addEventListener(
         const button =
             event.target.closest("[data-module]");
 
-        if (!button) return;
-
-        const role = $("roleSelect").value;
+        if (!button || !me) return;
 
         const key = button.dataset.module;
 
-        if (!roleMenus[role].includes(key)) {
+        if (!roleMenus[me.role].includes(key)) {
 
             return;
         }
@@ -1277,9 +1185,7 @@ document.addEventListener(
 );
 
 // ========================================
-// 20. INITIALIZE DASHBOARD
+// 17. INITIALIZE DASHBOARD
 // ========================================
 
-render();
-
-$("loadError").hidden = true;
+load();

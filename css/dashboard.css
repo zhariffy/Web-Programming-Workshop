@@ -83,8 +83,7 @@ button, a, select {
 }
 
 .brand small,
-.account small,
-.demo-bar small {
+.account small {
     display: block;
     font-size: 12px;
     font-weight: normal;
@@ -210,27 +209,6 @@ button, a, select {
     display: flex;
     flex-direction: column;
     gap: 22px;
-}
-
-.demo-bar {
-    border: 1px dashed #a0bba3;
-    border-radius: 6px;
-    padding: 10px 14px;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    color: var(--green);
-    background: #eef6ee;
-}
-
-.demo-bar div {
-    flex: 1;
-    min-width: 160px;
-}
-
-.demo-bar small {
-    color: var(--muted);
 }
 
 select {
