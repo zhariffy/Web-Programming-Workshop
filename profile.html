@@ -1,1 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile & Account Settings | LibreSchool - PSS SMK Bukit Baru</title>
+    <!-- CSS Utama & CSS Khusus Profil -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+
+    <!-- Top Header Bar -->
+    <header class="top-header">
+        <div class="header-brand">
+            <div class="brand-logo">LS</div>
+            <div class="brand-text">
+                <h1>LibreSchool | PSS SMK Bukit Baru</h1>
+                <p>Library Digital Learning System • Software Design Prototype</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <span class="demo-tag">Demo date: 9 Nov 2026</span>
+            <div class="notif-badge">
+                <span>Notifications</span>
+                <span class="notif-count">2</span>
+            </div>
+            <div class="user-nav-profile">
+                <div class="user-nav-avatar">LS</div>
+                <span>Profile Settings</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="nav-section">
+                <span class="nav-section-title">My Library</span>
+                <a href="dashboard.html" class="nav-item">
+                    <span>📊</span> Dashboard
+                </a>
+                <a href="catalog.html" class="nav-item">
+                    <span>📚</span> Book Catalog
+                </a>
+                <a href="borrowing.html" class="nav-item">
+                    <span>📖</span> My Borrowings
+                </a>
+                <a href="booking.html" class="nav-item">
+                    <span>🏫</span> Room Bookings
+                </a>
+                <a href="#" class="nav-item">
+                    <span>💰</span> My Fines
+                </a>
+                <a href="profile.html" class="nav-item active">
+                    <span>👤</span> User Profile
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-section-title">Library Information</span>
+                <div class="sidebar-info-box">
+                    Pusat Sumber Sekolah<br>SMK Bukit Baru<br><br>
+                    For loan and fine enquiries, please contact the library counter.
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="nav-item logout-link">
+                    <span>🚪</span> Logout / Exit preview
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Breadcrumbs -->
+            <div class="breadcrumbs">
+                <a href="dashboard.html">LibreSchool</a> <span>/</span> 
+                <a href="dashboard.html">My Account</a> <span>/</span> 
+                <span class="current-crumb">User Profile</span>
+            </div>
+
+            <h2 class="page-title">User Profile & Account Settings</h2>
+
+            <!-- Role Switcher Tabs -->
+            <div class="role-tabs-bar">
+                <span class="tabs-label">View Profile Role:</span>
+                <button class="role-btn active" data-filter="all">All Roles</button>
+                <button class="role-btn" data-filter="student">Student</button>
+                <button class="role-btn" data-filter="teacher">Teacher</button>
+                <button class="role-btn" data-filter="librarian">Librarian</button>
+                <button class="role-btn" data-filter="admin">Admin (GPM)</button>
+            </div>
+
+            <!-- Profile Cards Grid -->
+            <div class="profile-grid">
+
+                <!-- 1. STUDENT PROFILE -->
+                <div class="profile-card" data-role="student">
+                    <div class="card-header">
+                        <span class="role-title">STUDENT PROFILE</span>
+                        <span class="role-badge badge-student">Student • Form 5 Amanah</span>
+                    </div>
+                    <div class="user-identity">
+                        <div class="avatar-box">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="12" fill="#E3F2FD"/>
+                                <circle cx="12" cy="9" r="4.5" fill="#1565C0"/>
+                                <path d="M4.5 19.5C4.5 16 7.5 14 12 14C16.5 14 19.5 16 19.5 19.5V20H4.5V19.5Z" fill="#1565C0"/>
+                            </svg>
+                        </div>
+                        <div class="user-name-title">
+                            <h3>Muhammad Danish Bin Razak</h3>
+                            <span>Student (Form 5 Amanah)</span>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <div class="info-row">
+                            <span class="info-label">Student ID:</span>
+                            <span class="info-value">S20280481</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Full Name:</span>
+                            <span class="info-value">Muhammad Danish Bin Razak</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">IC Number:</span>
+                            <span class="info-value">1234306567882</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Form/Class:</span>
+                            <span class="info-value">5 Amanah</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Contact:</span>
+                            <span class="info-value">011-23456789</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Email:</span>
+                            <span class="info-value">danish.student@smkbb.edu.my</span>
+                        </div>
+
+                        <div class="section-divider"></div>
+                        <div class="section-subtitle">Library & Academic Metrics</div>
+
+                        <div class="info-row">
+                            <span class="info-label">NILAM Books Read:</span>
+                            <span class="info-value text-success">42 books</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Active Borrowings:</span>
+                            <span class="info-value">2 books</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Account Status:</span>
+                            <span class="info-value text-success"><span class="status-dot"></span>Active</span>
+                        </div>
+                    </div>
+
+                    <div class="action-container">
+                        <button class="btn-sm btn-primary-sm btn-view-borrowings">View Borrowings</button>
+                        <button class="btn-sm btn-nilam-record">NILAM Record</button>
+                    </div>
+                </div>
+
+                <!-- 2. TEACHER PROFILE -->
+                <div class="profile-card" data-role="teacher">
+                    <div class="card-header">
+                        <span class="role-title">TEACHER PROFILE</span>
+                        <span class="role-badge badge-teacher">Teacher • Staff • Language Dept.</span>
+                    </div>
+                    <div class="user-identity">
+                        <div class="avatar-box">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="12" fill="#F3E5F5"/>
+                                <circle cx="12" cy="9" r="4.2" fill="#7B1FA2"/>
+                                <path d="M4.5 19C4.5 15.5 7.5 13.5 12 13.5C16.5 13.5 19.5 15.5 19.5 19V20H4.5V19Z" fill="#7B1FA2"/>
+                            </svg>
+                        </div>
+                        <div class="user-name-title">
+                            <h3>Puan Noraini Binti Ahmad</h3>
+                            <span>Teacher, Staff Language Dept.</span>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <div class="info-row">
+                            <span class="info-label">Teacher ID:</span>
+                            <span class="info-value">T20261102</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Designation:</span>
+                            <span class="info-value">Guru Akademik (Bahasa Melayu)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Contact:</span>
+                            <span class="info-value">012-3456789</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Email:</span>
+                            <span class="info-value">noraini.ahmad@moe.edu.my</span>
+                        </div>
+
+                        <div class="section-divider"></div>
+                        <div class="section-subtitle">Privileges</div>
+
+                        <div class="info-row">
+                            <span class="info-label">Extended Loan Period:</span>
+                            <span class="info-value">30 days</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Max Books Allowed:</span>
+                            <span class="info-value">10</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">NILAM Mentor Class:</span>
+                            <span class="info-value">4 Cekal</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Room Booking Priority:</span>
+                            <span class="info-value text-purple">High</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Room Booking Status:</span>
+                            <span class="info-value text-success">Enabled (Teacher priority)</span>
+                        </div>
+                        <div class="info-row note-row">
+                            <span class="info-value note-text">
+                                Room Booking: Allowed (Teachers only)<br>Room Booking Priority: High (Only teachers can book rooms)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="action-container">
+                        <button class="btn-sm btn-primary-sm btn-book-room">Book Room</button>
+                        <button class="btn-sm btn-class-nilam">Class NILAM</button>
+                    </div>
+                </div>
+
+                <!-- 3. LIBRARIAN PROFILE -->
+                <div class="profile-card" data-role="librarian">
+                    <div class="card-header">
+                        <span class="role-title">LIBRARIAN PROFILE</span>
+                        <span class="role-badge badge-librarian">Librarian • PSS Staff</span>
+                    </div>
+                    <div class="user-identity">
+                        <div class="avatar-box">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="12" fill="#E8F5E9"/>
+                                <circle cx="12" cy="9" r="4.5" fill="#2E7D32"/>
+                                <path d="M4.5 19.5C4.5 16 7.5 14 12 14C16.5 14 19.5 16 19.5 19.5V20H4.5V19.5Z" fill="#2E7D32"/>
+                            </svg>
+                        </div>
+                        <div class="user-name-title">
+                            <h3>Wan Aliass Aiman Bin Wan Kamarruzzman</h3>
+                            <span>PSS Staff</span>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <div class="info-row">
+                            <span class="info-label">Librarian ID:</span>
+                            <span class="info-value">L2026005</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Duty Schedule:</span>
+                            <span class="info-value">Shift A (8:00 AM - 4:00 PM)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Workstation:</span>
+                            <span class="info-value">Circulation Counter 1</span>
+                        </div>
+
+                        <div class="section-divider"></div>
+                        <div class="section-subtitle">System Role & Permissions</div>
+
+                        <div class="info-row">
+                            <span class="info-value text-success full-width-check">
+                                ✓ Library Operational Workspace
+                            </span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Permission Level:</span>
+                            <span class="info-value">Librarian</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label width-120">Assigned Module:</span>
+                            <span class="info-value">M02 Circulation & Fine Management</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label width-130">Active Loans Processed:</span>
+                            <span class="info-value">154</span>
+                        </div>
+                    </div>
+
+                    <div class="section-subtitle mt-8">Actions</div>
+                    <div class="action-container mt-0">
+                        <button class="btn-sm btn-primary-sm btn-issue-book">Issue Book</button>
+                        <button class="btn-sm btn-process-return">Process Return</button>
+                        <button class="btn-sm btn-review-fines">Review Fines</button>
+                    </div>
+                </div>
+
+                <!-- 4. ADMINISTRATOR (GPM) PROFILE -->
+                <div class="profile-card" data-role="admin">
+                    <div class="card-header">
+                        <span class="role-title">ADMINISTRATOR (GPM) PROFILE</span>
+                        <span class="role-badge badge-admin">Administrator • Guru Perpustakaan & Media (GPM)</span>
+                    </div>
+                    <div class="user-identity">
+                        <div class="avatar-box">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="12" fill="#FFE0B2"/>
+                                <circle cx="12" cy="9" r="4.3" fill="#E65100"/>
+                                <path d="M4.5 19C4.5 15.5 7.5 13.5 12 13.5C16.5 13.5 19.5 15.5 19.5 19V20H4.5V19Z" fill="#E65100"/>
+                            </svg>
+                        </div>
+                        <div class="user-name-title">
+                            <h3>Ts. Hjh Azlianor Abdul Aziz</h3>
+                            <span>Guru Perpustakaan & Media (GPM)</span>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <div class="info-row">
+                            <span class="info-label">Admin ID:</span>
+                            <span class="info-value">A2026001</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Role:</span>
+                            <span class="info-value">System Administrator & GPM</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Email:</span>
+                            <span class="info-value">azlianor.gpm@smkbb.edu.my</span>
+                        </div>
+
+                        <div class="section-divider"></div>
+                        <div class="section-subtitle">Administrative Privileges & System Scope</div>
+
+                        <div class="info-row">
+                            <span class="info-value text-success full-width-check">✓ Full System Access (All Modules)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-value text-success full-width-check">✓ User Management & Role Assignment</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-value text-success full-width-check">✓ Book Catalog Master Control</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-value text-success full-width-check">✓ Facility Reservation Policies</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-value text-success full-width-check">✓ Reports & Analytics Access</span>
+                        </div>
+                    </div>
+
+                    <div class="action-container">
+                        <button class="btn-sm btn-primary-sm btn-manage-users">Manage Users</button>
+                        <button class="btn-sm btn-system-settings">System Settings</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Account Security & Settings Panel -->
+            <div class="settings-panel">
+                <div class="settings-title">
+                    <span>⚙️</span> Account Security & Settings
+                </div>
+                <div class="settings-links">
+                    <a href="#" class="settings-link-item btn-edit-profile">✏️ Edit Profile</a>
+                    <a href="#" class="settings-link-item btn-change-password">🔒 Change Password</a>
+                    <a href="#" class="settings-link-item btn-access-logs">📋 Authentication & Role Access Logs</a>
+                    <a href="#" class="settings-link-item btn-privacy-settings">🛡️ Privacy Settings</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Fail JS Luaran -->
+    <script src="js/profile.js"></script>
+</body>
+</html>
 
