@@ -1,124 +1,78 @@
 <?php
-// api/dashboard.php
-// Returns dashboard data as JSON, scoped by the logged-in user's role.
-//
-// Needs:
-//   includes/db.php   -> creates $conn (mysqli)
-//   includes/auth.php -> calls session_start()
-//   login.php must set: $_SESSION['user_id'], $_SESSION['name'], $_SESSION['role']
-//   role values: student | teacher | librarian | admin
-//
-// Table/column names below are assumptions - match them to schema.sql.
-
-require __DIR__ . '/../includes/db.php';
-require __DIR__ . '/../includes/auth.php';
+// api/dashboard.php - data dashboard dalam JSON, ikut user yang login
+require __DIR__ . '/../config/database.php';
+require __DIR__ . '/../config/auth.php';   // start session
 
 header('Content-Type: application/json; charset=utf-8');
+requireLogin();                            // belum login = 401
 
-// Return 401 JSON (not a redirect) so dashboard.js can send the user to login.html
-if (!isset($_SESSION['user_id'], $_SESSION['role'])) {
-    http_response_code(401);
-    exit(json_encode(['error' => 'login required']));
+$uid  = (int)$_SESSION['user_id'];
+$type = $_SESSION['user_type'] ?? '';      // Student / Teacher
+$dbRole = strtolower($_SESSION['role'] ?? '');
+
+if ($dbRole === 'librarian') {
+    $role = 'LIBRARIAN'; $label = 'Librarian';
+} elseif (in_array($dbRole, ['admin', 'administrator', 'gpm'], true)) {
+    $role = 'GPM'; $label = 'Administrator (GPM)';
+} else {                                   // General User
+    $role  = $type === 'Teacher' ? 'TEACHER' : 'STUDENT';
+    $label = $type === 'Teacher' ? 'Teacher' : 'Student';
 }
+$ops = $role === 'LIBRARIAN' || $role === 'GPM';   // nampak semua rekod
 
-$uid   = (int)$_SESSION['user_id'];
-$role  = $_SESSION['role'];
-$ops   = in_array($role, ['librarian', 'admin'], true);   // sees all records
-$admin = $role === 'admin';
-
-$jsRole = [
-    'student'   => 'STUDENT',
-    'teacher'   => 'TEACHER',
-    'librarian' => 'LIBRARIAN',
-    'admin'     => 'GPM',
-];
-$label = [
-    'student'   => 'Student',
-    'teacher'   => 'Teacher',
-    'librarian' => 'Librarian',
-    'admin'     => 'Administrator (GPM)',
-];
-
-if (!isset($jsRole[$role])) {
-    http_response_code(403);
-    exit(json_encode(['error' => 'invalid role']));
-}
-
-// Run a prepared query. Pass $bindUid only when the SQL has one "?" for user id.
-function rows(mysqli $conn, string $sql, ?int $bindUid = null): array
-{
+// $ops = tiada "?", user biasa = satu "?" untuk user id
+function rows(mysqli $conn, string $sql, ?int $uid = null): array {
     $stmt = $conn->prepare($sql);
-    if ($bindUid !== null) {
-        $stmt->bind_param('i', $bindUid);
-    }
+    if ($uid !== null) $stmt->bind_param('i', $uid);
     $stmt->execute();
     return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 }
+$own = $ops ? null : $uid;
 
-// ---- Loans: librarian/admin = all active loans, others = own loans ----
 $loans = rows($conn,
-    "SELECT u.name AS user, b.title, br.due_date AS due,
-            IF(br.returned_at IS NULL, 'Active', 'Returned') AS state
-     FROM borrowings br
-     JOIN users u ON u.id = br.user_id
-     JOIN books b ON b.id = br.book_id
-     WHERE " . ($ops ? "br.returned_at IS NULL" : "br.user_id = ?") . "
-     ORDER BY br.due_date",
-    $ops ? null : $uid
-);
+    "SELECT u.Name AS user, b.Tittle AS title, l.Due_date AS due,
+            IF(l.Return_date IS NULL, 'Active', 'Returned') AS state
+     FROM loan_transaction l
+     JOIN `user` u ON u.User_id = l.User_id
+     JOIN book_catalog b ON b.Book_id = l.Book_id
+     WHERE " . ($ops ? "l.Return_date IS NULL" : "l.User_id = ?") . "
+     ORDER BY l.Due_date", $own);
 
-// ---- Room bookings: librarian/admin = today's, others = own upcoming ----
 $bookings = rows($conn,
-    "SELECT u.name AS user, r.name AS room, rb.booking_date AS date,
-            CONCAT(TIME_FORMAT(rb.start_time, '%H:%i'), ' - ',
-                   TIME_FORMAT(rb.end_time,   '%H:%i')) AS slot,
-            rb.status
-     FROM room_bookings rb
-     JOIN users u ON u.id = rb.user_id
-     JOIN rooms r ON r.id = rb.room_id
-     WHERE rb.status = 'Active' AND " .
-     ($ops
-        ? "rb.booking_date = CURDATE()"
-        : "rb.user_id = ? AND rb.booking_date >= CURDATE()") . "
-     ORDER BY rb.booking_date, rb.start_time",
-    $ops ? null : $uid
-);
+    "SELECT u.Name AS user, f.Name AS room, DATE(r.Start_time) AS date,
+            CONCAT(TIME_FORMAT(r.Start_time, '%H:%i'), ' - ',
+                   TIME_FORMAT(r.End_time, '%H:%i')) AS slot,
+            r.Booking_status AS status
+     FROM facility_reservation r
+     JOIN `user` u ON u.User_id = r.User_id
+     JOIN facilities f ON f.Facility_id = r.Facility_id
+     WHERE r.Booking_status = 'Active' AND " .
+     ($ops ? "DATE(r.Start_time) = CURDATE()"
+           : "r.User_id = ? AND DATE(r.Start_time) >= CURDATE()") . "
+     ORDER BY r.Start_time", $own);
 
-// ---- Fines: librarian/admin = all unpaid, others = own unpaid ----
 $fines = rows($conn,
-    "SELECT u.name AS user, f.amount, f.status
-     FROM fines f
-     JOIN users u ON u.id = f.user_id
-     WHERE f.status = 'Unpaid'" . ($ops ? "" : " AND f.user_id = ?"),
-    $ops ? null : $uid
-);
+    "SELECT u.Name AS user, p.Amount AS amount, p.Payment_status AS status
+     FROM fine_payment p
+     JOIN loan_transaction l ON l.Loan_id = p.Loan_id
+     JOIN `user` u ON u.User_id = l.User_id
+     WHERE p.Payment_status = 'Unpaid'" . ($ops ? "" : " AND l.User_id = ?"), $own);
 
-// ---- Chart data (admin only): books issued per day, last 7 days ----
 $daily = [];
-if ($admin) {
-    $counts = [];
-    $result = rows($conn,
-        "SELECT DATE(borrowed_at) AS d, COUNT(*) AS n
-         FROM borrowings
-         WHERE borrowed_at >= CURDATE() - INTERVAL 6 DAY
-         GROUP BY DATE(borrowed_at)"
-    );
-    foreach ($result as $r) {
-        $counts[$r['d']] = (int)$r['n'];
-    }
+if ($role === 'GPM') {
+    $counts = array_column(rows($conn,
+        "SELECT Checkout_date AS d, COUNT(*) AS n FROM loan_transaction
+         WHERE Checkout_date >= CURDATE() - INTERVAL 6 DAY
+         GROUP BY Checkout_date"), 'n', 'd');
     for ($i = 6; $i >= 0; $i--) {
         $d = date('Y-m-d', strtotime("-$i day"));
-        $daily[] = ['date' => $d, 'count' => $counts[$d] ?? 0];
+        $daily[] = ['date' => $d, 'count' => (int)($counts[$d] ?? 0)];
     }
 }
 
 echo json_encode([
     'today'    => date('Y-m-d'),
-    'user'     => [
-        'name'  => $_SESSION['name'] ?? '',
-        'role'  => $jsRole[$role],
-        'label' => $label[$role],
-    ],
+    'user'     => ['name' => $_SESSION['name'] ?? '', 'role' => $role, 'label' => $label],
     'loans'    => $loans,
     'bookings' => $bookings,
     'fines'    => $fines,

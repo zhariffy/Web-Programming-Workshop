@@ -16,13 +16,15 @@ function requireLogin(): void {
 
 function requireRole(array $allowedRoles): void {
     requireLogin();
-    $role = $_SESSION["role"] ?? "";
-    if (!in_array($role, $allowedRoles, true)) {
+
+    $role = trim((string)($_SESSION['role'] ?? $_SESSION['Role'] ?? ''));
+    $normalizedAllowed = array_map('strtolower', $allowedRoles);
+
+    if ($role === '' || !in_array(strtolower($role), $normalizedAllowed, true)) {
         http_response_code(403);
-        echo json_encode([
-            "success" => false,
-            "message" => "Forbidden. Insufficient permissions."
-        ]);
+        echo json_encode(['error' => 'invalid role']);
         exit;
     }
 }
+
+
