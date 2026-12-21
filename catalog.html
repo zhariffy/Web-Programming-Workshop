@@ -16,7 +16,7 @@
       <a href="borrowing.html" class="ls-topbar-link">Borrowing</a>
       <a href="booking.html" class="ls-topbar-link">Booking</a>
       <a href="reports.html" class="ls-topbar-link">Reports</a>
-      <a href="login.html" class="ls-topbar-link">Login</a>
+      <a href="login.html" class="ls-topbar-link">Logout</a>
     </nav>
   </header>
 
@@ -72,6 +72,121 @@
         </div>
       </form>
     </section>
+
+    <section id="addBookSection" class="ls-card ls-filter-card" style="display: none;" aria-label="Add new book">
+      <h2 class="ls-section-title">Add Book to Catalog (Staff Only)</h2>
+      <p id="addBookFeedback" class="ls-muted-sm" role="status"></p>
+
+      <form id="addBookForm" class="ls-filter-grid">
+        <div class="ls-field">
+          <label for="bookTitle" class="ls-label">Title *</label>
+          <input type="text" id="bookTitle" name="Tittle" class="ls-input" required />
+        </div>
+
+        <div class="ls-field">
+          <label for="bookAuthor" class="ls-label">Author *</label>
+          <input type="text" id="bookAuthor" name="Author" class="ls-input" required />
+        </div>
+
+        <div class="ls-field">
+          <label for="bookIsbn" class="ls-label">ISBN</label>
+          <input type="text" id="bookIsbn" name="ISBN" class="ls-input" placeholder="Optional" />
+        </div>
+
+        <div class="ls-field">
+          <label for="bookCategoryInput" class="ls-label">Category *</label>
+          <input type="text" id="bookCategoryInput" name="Category" class="ls-input" placeholder="e.g. Fiction, Science" required />
+        </div>
+
+        <div class="ls-field">
+          <label for="bookRack" class="ls-label">Rack Location *</label>
+          <input type="text" id="bookRack" name="Rack_location" class="ls-input" placeholder="e.g. A-02" required />
+        </div>
+
+        <div class="ls-field">
+          <label for="bookTotalQty" class="ls-label">Total Quantity *</label>
+          <input type="number" id="bookTotalQty" name="Total_quantity" class="ls-input" min="0" value="1" required />
+        </div>
+
+        <div class="ls-field">
+          <label for="bookAvailQty" class="ls-label">Available Quantity *</label>
+          <input type="number" id="bookAvailQty" name="Available_quantity" class="ls-input" min="0" value="1" required />
+        </div>
+
+        <div class="ls-field">
+          <label for="bookStatus" class="ls-label">Status</label>
+          <select id="bookStatus" name="Record_status" class="ls-select">
+            <option value="Active">Active</option>
+            <option value="Reference">Reference</option>
+            <option value="Archived">Archived</option>
+          </select>
+        </div>
+
+        <div class="ls-filter-actions">
+          <button type="submit" class="ls-btn-primary">Add Book</button>
+        </div>
+      </form>
+    </section>
+
+
+    <section id="editBookSection" class="ls-card ls-filter-card" style="display: none;" aria-label="Edit book">
+      <h2 class="ls-section-title">Edit Book Details (Staff Only)</h2>
+      <p id="editBookFeedback" class="ls-muted-sm" role="status"></p>
+
+      <form id="editBookForm" class="ls-filter-grid">
+        <input type="hidden" id="editBookId" name="Book_id" />
+
+        <div class="ls-field">
+          <label for="editBookTitle" class="ls-label">Title *</label>
+          <input type="text" id="editBookTitle" name="Tittle" class="ls-input" required />
+        </div>
+
+        <div class="ls-field">
+          <label for="editBookAuthor" class="ls-label">Author *</label>
+          <input type="text" id="editBookAuthor" name="Author" class="ls-input" required />
+        </div>
+
+        <div class="ls-field">
+          <label for="editBookIsbn" class="ls-label">ISBN</label>
+          <input type="text" id="editBookIsbn" name="ISBN" class="ls-input" />
+        </div>
+
+        <div class="ls-field">
+          <label for="editBookCategory" class="ls-label">Category *</label>
+          <input type="text" id="editBookCategory" name="Category" class="ls-input" required />
+        </div>
+
+        <div class="ls-field">
+          <label for="editBookRack" class="ls-label">Rack / Shelf Location *</label>
+          <input type="text" id="editBookRack" name="Rack_location" class="ls-input" required />
+        </div>
+
+        <div class="ls-field">
+          <label for="editBookTotalQty" class="ls-label">Total Quantity *</label>
+          <input type="number" id="editBookTotalQty" name="Total_quantity" class="ls-input" min="0" required />
+        </div>
+
+        <div class="ls-field">
+          <label for="editBookAvailQty" class="ls-label">Available Quantity *</label>
+          <input type="number" id="editBookAvailQty" name="Available_quantity" class="ls-input" min="0" required />
+        </div>
+
+        <div class="ls-field">
+          <label for="editBookStatus" class="ls-label">Status</label>
+          <select id="editBookStatus" name="Record_status" class="ls-select">
+            <option value="Active">Active</option>
+            <option value="Reference">Reference</option>
+            <option value="Archived">Archived</option>
+          </select>
+        </div>
+
+        <div class="ls-filter-actions">
+          <button type="submit" class="ls-btn-primary">Save Changes</button>
+          <button type="button" id="cancelEditBookBtn" class="ls-btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </section>
+
 
     <div class="ls-catalog-grid">
       <section class="ls-catalog-main" aria-label="Catalog results">

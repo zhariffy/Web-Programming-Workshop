@@ -99,6 +99,85 @@
 
 // new code
 
+// // Get HTML elements
+// const loginForm =
+//   document.getElementById("loginForm") || document.querySelector("form");
+// const usernameInput =
+//   document.getElementById("username") ||
+//   document.getElementById("loginName") ||
+//   loginForm?.querySelector('input[type="text"], input:not([type])');
+// const passwordInput =
+//   document.getElementById("password") ||
+//   document.getElementById("loginPassword") ||
+//   loginForm?.querySelector('input[type="password"]');
+// const showPassword = document.getElementById("showPassword");
+// const message = document.getElementById("message");
+
+// function setMessage(text, type = "error") {
+//   if (message) {
+//     message.textContent = text;
+//     message.className = type;
+//   } else {
+//     alert(text);
+//   }
+// }
+
+// // Show or Hide Password
+// if (showPassword && passwordInput) {
+//   showPassword.addEventListener("change", function () {
+//     passwordInput.type = showPassword.checked ? "text" : "password";
+//   });
+// }
+
+// // Login Form Validation & Backend Request
+// if (loginForm) {
+//   loginForm.addEventListener("submit", async function (event) {
+//     event.preventDefault();
+
+//     const name = (usernameInput?.value || "").trim();
+//     const password = passwordInput?.value || "";
+
+//     if (name === "") {
+//       setMessage("Please enter your username.", "error");
+//       return;
+//     }
+
+//     if (password === "") {
+//       setMessage("Please enter your password.", "error");
+//       return;
+//     }
+
+//     setMessage("Logging in...", "success");
+
+//     try {
+//       const res = await fetch("api/login.php", {
+//         method: "POST",
+//         headers: { "Content-Type": "application/json" },
+//         body: JSON.stringify({ name, password }),
+//       });
+
+//       const data = await res.json();
+
+//       if (!res.ok || !data.success) {
+//         setMessage(data.message || "Invalid username or password.", "error");
+//         return;
+//       }
+
+//       if (data.user) {
+//         localStorage.setItem("libreschool_user", JSON.stringify(data.user));
+//       }
+
+//       setMessage("Login successful! Redirecting...", "success");
+//       window.location.href = "dashboard.html";
+//     } catch (err) {
+//       console.error("Login fetch error:", err);
+//       setMessage("Error connecting to login backend.", "error");
+//     }
+//   });
+// }
+
+
+//newer code
 // Get HTML elements
 const loginForm =
   document.getElementById("loginForm") || document.querySelector("form");
@@ -152,6 +231,7 @@ if (loginForm) {
     try {
       const res = await fetch("api/login.php", {
         method: "POST",
+        credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, password }),
       });

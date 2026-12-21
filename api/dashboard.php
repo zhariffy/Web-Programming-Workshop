@@ -53,7 +53,7 @@ $bookings = rows($conn,
 
 $fines = rows($conn,
     "SELECT u.Name AS user, p.Amount AS amount, p.Payment_status AS status
-     FROM fine_payment p
+     FROM fine_payment p    
      JOIN loan_transaction l ON l.Loan_id = p.Loan_id
      JOIN `user` u ON u.User_id = l.User_id
      WHERE p.Payment_status = 'Unpaid'" . ($ops ? "" : " AND l.User_id = ?"), $own);
