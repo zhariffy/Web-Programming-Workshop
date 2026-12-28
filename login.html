@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,7 +7,7 @@
 
     <title>LibreSchool - Login</title>
 
-    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/login.css?v=2">
     <script src="js/login.js" defer></script>
 </head>
 
@@ -24,7 +23,6 @@
 
             <!-- Username -->
             <label for="username">Username</label>
-
             <input type="text"
                    id="username"
                    name="username"
@@ -34,7 +32,6 @@
 
             <!-- Password -->
             <label for="password">Password</label>
-
             <input type="password"
                    id="password"
                    name="password"
@@ -44,21 +41,20 @@
 
             <!-- Show Password -->
             <div class="show-password">
-
                 <input type="checkbox" id="showPassword">
-
-                <label for="showPassword">
-                    Show password
-                </label>
-
+                <label for="showPassword">Show password</label>
             </div>
 
             <!-- Login Button -->
             <button type="submit">Login</button>
 
+            <!-- Forgot Password (centered) -->
+            <div style="text-align:center; margin-top:14px;">
+                <a href="forgot_password.html" class="forgot-link">Forgot password?</a>
+            </div>
+
             <!-- Validation Message -->
             <p id="message" aria-live="polite"></p>
-
         </form>
 
         <!-- Registration Link -->

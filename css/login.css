@@ -148,3 +148,84 @@ a:hover {
     font-size: 13px;
 }
 
+/* ==============================
+   FORGOT LINK + FORM ROW
+   ============================== */
+
+.forgot-link {
+    display: block;
+    text-align: center;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2e7d32;
+}
+
+.forgot-link:hover {
+    color: #1b5e20;
+    text-decoration: underline;
+}
+/* ==============================
+   POLISH
+   ============================== */
+
+.login-box {
+    border-top: 5px solid #2e7d32;
+    padding: 36px 32px;
+    box-shadow: 0 10px 30px #1b5e2026;
+}
+
+.login-box h2 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    letter-spacing: .3px;
+}
+
+input[type="text"],
+input[type="password"] {
+    background: #fafcfa;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+input[type="text"]:hover,
+input[type="password"]:hover {
+    border-color: #8fbf94;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #2e7d32;
+    background: white;
+    box-shadow: 0 0 0 3px #2e7d3226;
+}
+
+button {
+    font-weight: bold;
+    letter-spacing: .3px;
+    transition: background .2s, transform .1s, box-shadow .2s;
+}
+
+button:hover {
+    box-shadow: 0 4px 10px #1b5e2040;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+#message {
+    min-height: 20px;
+    margin: 14px 0 0;
+}
+
+.register-link a,
+.home-link {
+    transition: color .2s;
+}
+
+@media (max-width: 480px) {
+    .login-box {
+        padding: 28px 20px;
+    }
+}

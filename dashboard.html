@@ -8,6 +8,7 @@
 
     <link rel="stylesheet" href="css/dashboard.css">
     <script src="js/dashboard.js" defer></script>
+    <script src="js/password_reset.js" defer></script>
 </head>
 
 <body>
@@ -61,7 +62,7 @@
                 </p>
             </div>
 
-            <a class="signout" href="login.html">Log out</a>
+            <a class="signout" href="api/logout.php">Log out</a>
 
         </aside>
 
@@ -112,6 +113,17 @@
 
             <!-- Additional Information -->
             <section id="secondaryPanel" class="card">
+            </section>
+
+            <!-- Password Reset Requests (Librarian / GPM only) -->
+            <section id="resetPanel" class="card" hidden>
+                <h2>Password reset requests</h2>
+                <p class="muted">
+                    Verify the user's identity at the counter before resetting.
+                </p>
+                <p id="resetResult"
+                   style="font-weight:bold; color:#1b5e20;"></p>
+                <div id="resetList"></div>
             </section>
 
             <footer>
