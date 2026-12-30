@@ -17,30 +17,18 @@ let facilities = [
 
 const today = new Date().toISOString().split("T")[0];
 
-let bookings = [
-    {
-        id: "B1",
-        facilityId: "F1",
-        role: "STUDENT",
-        user: "Student User",
-        date: today,
-        slot: "09:00 - 10:00",
-        purpose: "Group Study",
-        status: "Active"
-    },
-    {
-        id: "B2",
-        facilityId: "F1",
-        role: "TEACHER",
-        user: "Teacher User",
-        date: today,
-        slot: "11:00 - 12:00",
-        purpose: "Class Briefing",
-        status: "Active"
-    }
-];
+let bookings = [];
 
-const roleSelect = document.getElementById("roleSelect");
+// Peranan diambil daripada pengguna yang log masuk (disimpan oleh login.js)
+let currentUser = {};
+try {
+    currentUser = JSON.parse(localStorage.getItem("libreschool_user")) || {};
+} catch (e) {}
+
+const roleText = `${currentUser.role || ""} ${currentUser.user_type || ""}`;
+const userRole = /admin|gpm/i.test(roleText) ? "GPM"
+    : /teacher|guru/i.test(roleText) ? "TEACHER"
+    : "STUDENT";
 const facilitySelect = document.getElementById("facilitySelect");
 const dateInput = document.getElementById("dateInput");
 const slotSelect = document.getElementById("slotSelect");
@@ -114,7 +102,7 @@ function renderSlots() {
 }
 
 function renderBookings() {
-    const currentRole = roleSelect.value;
+    const currentRole = userRole;
     tableHeading.textContent = currentRole === "GPM" ? "All Facility Bookings" : "My Bookings";
 
     const rows = currentRole === "GPM"
@@ -148,7 +136,7 @@ function renderBookings() {
 }
 
 function renderGpmPanel() {
-    if (roleSelect.value !== "GPM") {
+    if (userRole !== "GPM") {
         gpmPanel.classList.add("hidden");
         return;
     }
@@ -165,7 +153,7 @@ function renderGpmPanel() {
 }
 
 window.toggleStatus = function(facId) {
-    if (roleSelect.value !== "GPM") return;
+    if (userRole !== "GPM") return;
     const fac = facilities.find(f => f.id === facId);
     fac.status = fac.status === "Available" ? "Maintenance" : "Available";
     showAlert(`${fac.name} is now ${fac.status}.`, "success");
@@ -174,7 +162,7 @@ window.toggleStatus = function(facId) {
 
 bookingForm.addEventListener("submit", function(e) {
     e.preventDefault();
-    const currentRole = roleSelect.value;
+    const currentRole = userRole;
     const facId = facilitySelect.value;
     const date = dateInput.value;
     const slot = slotSelect.value;
@@ -209,16 +197,11 @@ bookingForm.addEventListener("submit", function(e) {
         showAlert("Booking updated successfully.", "success");
         resetForm();
     } else {
-        const labelMap = {
-            STUDENT: "Student User",
-            TEACHER: "Teacher User",
-            GPM: "Admin / GPM"
-        };
-        bookings.push({
+                bookings.push({
             id: "B" + Date.now(),
             facilityId: facId,
             role: currentRole,
-            user: labelMap[currentRole],
+            user: currentUser.name || "-",
             date: date,
             slot: slot,
             purpose: purpose,
@@ -248,7 +231,7 @@ window.editBooking = function(id) {
 window.cancelBooking = function(id) {
     const b = bookings.find(item => item.id === id);
     if (!b) return;
-    if (b.role !== roleSelect.value && roleSelect.value !== "GPM") {
+    if (b.role !== userRole && userRole !== "GPM") {
         showAlert("You do not have permission to cancel this booking.", "error");
         return;
     }
@@ -279,9 +262,5 @@ dateInput.min = today;
 
 facilitySelect.addEventListener("change", renderSlots);
 dateInput.addEventListener("change", renderSlots);
-roleSelect.addEventListener("change", () => {
-    resetForm();
-    refresh();
-});
 
 refresh();
