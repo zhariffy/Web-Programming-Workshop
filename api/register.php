@@ -30,7 +30,7 @@ try {
     // Get user input
     $name = trim($data["name"] ?? "");
     $password = $data["password"] ?? "";
-    $contact = trim($data["contact"] ?? "");
+    $contact = trim($data["user_email"] ?? "");
     $userType = trim($data["user_type"] ?? "");
 
     // Assign role automatically
@@ -78,7 +78,7 @@ try {
 
         echo json_encode([
             "success" => false,
-            "message" => "Contact is too long."
+            "message" => "Email is too long."
         ]);
 
         exit;
@@ -123,7 +123,7 @@ try {
     $insertStmt = $conn->prepare(
         "INSERT INTO `user`
         (`Name`, `User_type`, `Role`,
-         `Credentials_hash`, `Contact`, `Account_Status`)
+         `Credentials_hash`, `user_email`, `Account_Status`)
         VALUES (?, ?, ?, ?, ?, 'Active')"
     );
 
